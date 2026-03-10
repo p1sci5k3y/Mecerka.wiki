@@ -12,6 +12,8 @@ Mecerka is a full-stack multi-tenant marketplace built using:
 - JWT + MFA (TOTP)
 - RBAC Authorization
 - ACID transactional order system
+- Stripe Connect Multi-Vendor Payments
+- Terraform (IaC) AWS EC2 Orchestration
 
 This wiki describes the internal architecture, security model, governance structure, and deployment strategy.
 

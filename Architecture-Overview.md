@@ -20,9 +20,16 @@ Frontend → API Layer → Service Layer → Prisma ORM → PostgreSQL
 - In-memory JWT storage
 - Context-based state management
 
-## Deployment
+## Payments (Stripe Architecture)
 
-- Dockerized monorepo
-- Multi-stage builds
-- Alpine-based images
-- Non-root containers
+- **Tripartite Model:** Stripe Connect with OAuth Onboarding
+- **Zero-Liability:** Direct Charges isolated per Vendor
+- **Frictionless Logistics:** `application_fee_amount` dedicated to Runner delivery cost
+- **Idempotency:** Webhook event locks to ensure atomic stock deductions
+
+## Deployment & Infrastructure
+
+- **Infrastructure as Code:** Terraform targeting AWS EC2
+- **Bootstrap:** User data hook installing Docker, Swapfile, and base OS deps
+- **Orchestration:** Docker Compose (Frontend, Backend, PostgreSQL Volume)
+- **Web Server:** Nginx Reverse Proxy with Let's Encrypt SSL (Certbot)
