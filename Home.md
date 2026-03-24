@@ -17,6 +17,8 @@ Mecerka is a full-stack multi-tenant marketplace built using:
 
 This wiki describes the internal architecture, security model, governance structure, and deployment strategy.
 
+The production deployment path is currently based on GitHub Actions, SSH, Docker Compose, and Nginx, with environment variables validated before each deploy and secrets kept externalized.
+
 ---
 
 ## Documentation Index
