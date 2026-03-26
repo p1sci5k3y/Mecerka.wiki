@@ -1,35 +1,111 @@
 # Architecture Overview
 
-Mecerka follows a layered architecture:
+Mecerka no es una maqueta separada para demo y prod. La arquitectura actual usa la misma app y la misma API para ambos entornos, diferenciando solo configuración, datos y secretos.
 
-Frontend → API Layer → Service Layer → Prisma ORM → PostgreSQL
+## Shape of the system
+
+```mermaid
+flowchart LR
+    UI["Next.js App Router"] --> API["NestJS Monolith"]
+    API --> ORM["Prisma"]
+    ORM --> DB["PostgreSQL"]
+    API --> STRIPE["Stripe / Connect"]
+    API --> GEO["Geocoding"]
+    API --> MAIL["SMTP / Mailpit"]
+    API --> WS["Socket.IO Tracking"]
+```
+```
 
 ## Backend
 
-- Framework: NestJS
-- ORM: Prisma
-- DB: PostgreSQL
-- Auth: JWT + MFA (TOTP)
-- RBAC: Role Guards
-- Multi-Tenant Filtering at DB level
+El backend es un monolito modular NestJS. Los módulos de negocio más importantes hoy son:
+
+- `auth`
+- `users`
+- `products`
+- `cart`
+- `orders`
+- `payments`
+- `delivery`
+- `refunds`
+- `demo`
+- `admin`
+
+La separación observable en código es:
+
+- controllers para transporte HTTP/WebSocket
+- DTOs y validación fuerte
+- servicios de aplicación para reglas de negocio
+- Prisma como persistencia única
+
+## Pedido oficial
+
+El flujo oficial no es monoproveedor. El diseño actual gira alrededor de:
+
+- `CartGroup -> CartProvider -> CartItem`
+- `Order` raíz
+- varios `ProviderOrder`
+- `DeliveryOrder` separado
+- pagos separados por comercio y reparto
+
+```mermaid
+flowchart TD
+    CART["CartGroup"] --> CP["CartProvider[]"]
+    CP --> CI["CartItem[]"]
+    CART --> O["Order"]
+    O --> PO["ProviderOrder[]"]
+    O --> DO["DeliveryOrder?"]
+    PO --> PAY["Provider Payment Sessions"]
+    DO --> RPAY["Runner Payment Session"]
+```
+```
 
 ## Frontend
 
-- Next.js App Router
-- Adapter pattern for DTO transformation
-- In-memory JWT storage
-- Context-based state management
+El frontend usa App Router con rutas localizadas `app/[locale]` y se apoya en:
 
-## Payments (Stripe Architecture)
+- `contexts/auth-context.tsx`
+- `contexts/cart-context.tsx`
+- `lib/services/*`
+- `next-intl`
+- guards y navegación por rol
 
-- **Tripartite Model:** Stripe Connect with OAuth Onboarding
-- **Zero-Liability:** Direct Charges isolated per Vendor
-- **Frictionless Logistics:** `application_fee_amount` dedicated to Runner delivery cost
-- **Idempotency:** Webhook event locks to ensure atomic stock deductions
+Puntos ya visibles en la UI actual:
 
-## Deployment & Infrastructure
+- centro de pedidos del cliente
+- centro de pagos del perfil del cliente
+- finanzas para provider
+- finanzas para runner
+- tracking del pedido con UUID real
+- modo demo de pago cuando Stripe está en dummy
 
-- **Infrastructure as Code:** Terraform targeting AWS EC2
-- **Bootstrap:** User data hook installing Docker, Swapfile, and base OS deps
-- **Orchestration:** Docker Compose (Frontend, Backend, PostgreSQL Volume)
-- **Web Server:** Nginx Reverse Proxy with Let's Encrypt SSL (Certbot)
+## Demo y producción
+
+La estrategia actual es dual:
+
+- `mecerka.me`
+- `demo.mecerka.me`
+
+Ambos entornos se despliegan desde la misma imagen y el mismo código. La diferencia correcta entre ambos es:
+
+- base de datos
+- secretos
+- `runtime-config`
+- modo demo y dataset demo
+
+No debe existir una UI “fake” separada para demo.
+
+## Testing y calidad
+
+Estado actual verificable del repositorio:
+
+- backend: `112` suites, `1206` tests
+- frontend: `37` files, `132` tests
+- backend coverage: `92.03%` lines
+- frontend coverage: `37.98%` lines
+
+La conclusión práctica es clara:
+
+- la lógica crítica de dominio está muy defendida en backend
+- el frontend ya cubre bastantes flujos reales
+- pero la deuda principal de cobertura sigue estando en auth, admin y componentes UI genéricos

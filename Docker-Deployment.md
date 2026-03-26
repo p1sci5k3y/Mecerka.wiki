@@ -1,39 +1,71 @@
 # Docker Deployment
 
-The production deployment path is based on:
+## Current deployment model
 
-- GitHub Actions workflow [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml)
-- SSH deployment to the target host
-- [`docker-compose.prod.yml`](../docker-compose.prod.yml)
-- Nginx reverse proxy from [`infrastructure/nginx.conf`](../infrastructure/nginx.conf)
+El despliegue actual es dual y automatizado:
 
-## Production services
+- producción en `mecerka.me`
+- demo en `demo.mecerka.me`
+- misma base de código
+- misma imagen publicada
+- entornos diferenciados por secretos, variables y base de datos
+
+## Key files
+
+- `.github/workflows/deploy.yml`
+- `docker-compose.prod.yml`
+- `infrastructure/nginx.conf`
+- `scripts/render-deploy-env.sh`
+- `scripts/ensure-dual-tls.sh`
+- `scripts/smoke-check-stack.sh`
+- `scripts/smoke-check-public-urls.sh`
+
+## Remote deploy behavior
+
+El workflow de deploy hace, en orden:
+
+1. valida secretos y variables obligatorias
+2. sincroniza el checkout remoto
+3. genera `prod.env` y `demo.env`
+4. valida `docker compose config`
+5. limpia stacks y puertos ocupados si hace falta
+6. hace `pull` de imágenes
+7. levanta `mecerka-prod` y `mecerka-demo`
+8. asegura TLS para `mecerka.me`, `www.mecerka.me` y `demo.mecerka.me`
+9. valida y recarga Nginx
+10. ejecuta smoke checks locales y públicos
+
+## Runtime config rule
+
+La regla importante de arquitectura es esta:
+
+- `demo.mecerka.me` debe usar `"/api"` sobre su propio host
+- no debe llamar a `mecerka.me/api`
+
+Por eso el smoke check valida explícitamente `runtime-config`.
+
+## Local development
+
+La ruta local sigue siendo:
+
+```bash
+docker compose up -d --build
+```
+
+Servicios locales:
 
 - `postgres`
 - `backend`
 - `frontend`
+- `mailpit`
 
-## Deployment behavior
+## Demo dataset
 
-The remote deploy script:
+El modo demo no crea una aplicación distinta. Activa:
 
-- validates required environment variables before Docker Compose runs;
-- writes a complete `.env` with restrictive permissions;
-- derives `DATABASE_URL` for the internal Compose network;
-- runs `docker compose down --remove-orphans`;
-- removes legacy explicitly named containers if they still exist from older deployments;
-- rebuilds and recreates the production stack safely;
-- validates and reloads Nginx;
-- prunes dangling images.
+- dataset demo
+- usuarios demo
+- endpoints de seed/reset demo
+- Stripe dummy en frontend
 
-## Security and reliability notes
-
-- secrets remain externalized through GitHub Actions secrets / environment;
-- no secrets are hardcoded in the repository or printed in the deploy logs;
-- `docker-compose.prod.yml` no longer relies on explicit `container_name`, so Compose manages container names directly;
-- the deployment is safe to run repeatedly on the same host.
-
-## Local vs production
-
-- local development uses `docker compose up -d --build`
-- production deployment is performed by the GitHub Actions SSH workflow rather than by manually copying commands from local development
+Esto permite validar casos de uso reales sobre datos de prueba, que es el modelo correcto para SDD.
