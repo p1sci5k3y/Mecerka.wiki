@@ -97,13 +97,13 @@ No debe existir una UI “fake” separada para demo.
 
 Estado actual verificable del repositorio:
 
-- backend: `112` suites, `1208` tests
+- backend: `122` suites, `1221` tests
 - frontend: `59` files, `228` tests
-- backend coverage: `76.38%` lines
+- backend coverage: `95.84%` lines
 - frontend coverage: `92.17%` lines
 
 La conclusión práctica es clara:
 
-- el backend sigue concentrando la complejidad de negocio y las suites más pesadas
+- el backend sigue concentrando la complejidad de negocio y las suites más pesadas, pero ahora también vuelve a liderar en cobertura global
 - el frontend ya cubre de forma amplia los flujos reales del circuito
-- la deuda principal de cobertura ya no está en "todo el frontend", sino en hotspots concretos de UI y en varias capas backend menos ejercitadas por HTTP directo
+- la deuda principal ya no es de cobertura general, sino de continuidad funcional visible, refunds/backoffice y más e2e de demo multi-rol

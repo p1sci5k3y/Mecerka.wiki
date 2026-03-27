@@ -69,7 +69,6 @@ erDiagram
     ProviderOrder ||--o{ StockReservation : reserves
     ProviderOrder ||--o{ RefundRequest : may_trigger
 ```
-```
 
 ## Architectural implications
 

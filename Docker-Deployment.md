@@ -78,3 +78,4 @@ A fecha `27/03/2026`, el despliegue dual deja verificables estos puntos:
 - `demo.mecerka.me/runtime-config` sirviendo `"/api"` en el mismo host
 - credenciales demo compartidas y conocidas
 - circuito cliente demo validado hasta `orders -> payments -> demo pay -> track`
+- backend defendido por `122` suites y `95.84%` de cobertura de líneas antes del push

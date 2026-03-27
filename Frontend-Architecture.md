@@ -94,7 +94,6 @@ Hotspots ya bien cubiertos:
 Huecos todavía visibles:
 
 - `navbar.tsx`
-- `provider/finance/page.tsx`
 - `runner/page.tsx`
 - `register/page.tsx`
 - `runtime-config.ts`

@@ -23,8 +23,8 @@ Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor
 
 | Área | Estado |
 | --- | --- |
-| Backend | `112` suites, `1208` tests, OK |
-| Backend coverage | `76.38%` lines, `76.00%` statements, `70.54%` branches, `74.97%` functions |
+| Backend | `122` suites, `1221` tests, OK |
+| Backend coverage | `95.84%` lines, `95.99%` statements, `84.70%` branches, `93.55%` functions |
 | Frontend | `59` files, `228` tests, OK |
 | Frontend coverage | `92.17%` lines, `90.66%` statements, `81.85%` branches, `91.94%` functions |
 | Demo | login operativo, `runtime-config` sirviendo `"/api"`, Stripe dummy activo |
@@ -45,7 +45,7 @@ Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor
 
 - wallet persistente de tarjetas del cliente
 - refunds visibles y gestionables de extremo a extremo en frontend
-- hotspots de frontend aún abiertos en `navbar`, `provider/finance`, `runner/page` y parte de `admin/*`
+- hotspots de frontend aún abiertos en `navbar`, `runner/page`, `runtime-config` y parte de `admin/*`
 - endurecimiento e2e browser sobre la demo pública
 
 ## Topología actual
