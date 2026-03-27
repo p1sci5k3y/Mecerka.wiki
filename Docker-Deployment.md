@@ -69,3 +69,12 @@ El modo demo no crea una aplicación distinta. Activa:
 - Stripe dummy en frontend
 
 Esto permite validar casos de uso reales sobre datos de prueba, que es el modelo correcto para SDD.
+
+## Estado operativo verificado
+
+A fecha `27/03/2026`, el despliegue dual deja verificables estos puntos:
+
+- `mecerka.me` y `demo.mecerka.me` levantados desde la misma base de código
+- `demo.mecerka.me/runtime-config` sirviendo `"/api"` en el mismo host
+- credenciales demo compartidas y conocidas
+- circuito cliente demo validado hasta `orders -> payments -> demo pay -> track`

@@ -78,3 +78,14 @@ erDiagram
 - el pago del runner no es un campo suelto del pedido; tiene su propia sesión
 - los descuentos proveedor->cliente ya forman parte del modelo persistente
 - refunds y riesgos ya tienen soporte de backend, aunque la superficie visible en frontend sigue siendo parcial
+
+## Estado funcional apoyado por el modelo
+
+El esquema ya sostiene de forma visible en la app:
+
+- carrito agrupado por proveedor
+- pedido raíz con subpedidos por comercio
+- reparto separado con `DeliveryOrder`
+- pago separado por provider y por runner
+- tracking geolocalizado del pedido
+- modo demo con dataset reseteable y credenciales fijas

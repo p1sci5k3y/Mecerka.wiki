@@ -77,8 +77,8 @@ La UX de pagos actual debe leerse así:
 
 Datos actuales del repo:
 
-- frontend tests: `37 files`, `132 tests`
-- coverage: `37.98%` lines, `37.99%` statements, `44.32%` branches, `39.71%` functions
+- frontend tests: `59 files`, `228 tests`
+- coverage: `92.17%` lines, `90.66%` statements, `81.85%` branches, `91.94%` functions
 
 Hotspots ya bien cubiertos:
 
@@ -88,11 +88,13 @@ Hotspots ya bien cubiertos:
 - `provider/finance/page.tsx`
 - `runner/page.tsx`
 - `products/page.tsx`
+- `login/page.tsx`
+- `cart/page.tsx`
 
 Huecos todavía visibles:
 
-- `login/page.tsx`
+- `navbar.tsx`
+- `provider/finance/page.tsx`
+- `runner/page.tsx`
 - `register/page.tsx`
-- `reset-password/page.tsx`
-- `admin/*`
-- gran parte de `components/ui/*`
+- `runtime-config.ts`

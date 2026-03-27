@@ -14,7 +14,6 @@ flowchart LR
     API --> MAIL["SMTP / Mailpit"]
     API --> WS["Socket.IO Tracking"]
 ```
-```
 
 ## Backend
 
@@ -58,7 +57,6 @@ flowchart TD
     PO --> PAY["Provider Payment Sessions"]
     DO --> RPAY["Runner Payment Session"]
 ```
-```
 
 ## Frontend
 
@@ -99,13 +97,13 @@ No debe existir una UI “fake” separada para demo.
 
 Estado actual verificable del repositorio:
 
-- backend: `112` suites, `1206` tests
-- frontend: `37` files, `132` tests
-- backend coverage: `92.03%` lines
-- frontend coverage: `37.98%` lines
+- backend: `112` suites, `1208` tests
+- frontend: `59` files, `228` tests
+- backend coverage: `76.38%` lines
+- frontend coverage: `92.17%` lines
 
 La conclusión práctica es clara:
 
-- la lógica crítica de dominio está muy defendida en backend
-- el frontend ya cubre bastantes flujos reales
-- pero la deuda principal de cobertura sigue estando en auth, admin y componentes UI genéricos
+- el backend sigue concentrando la complejidad de negocio y las suites más pesadas
+- el frontend ya cubre de forma amplia los flujos reales del circuito
+- la deuda principal de cobertura ya no está en "todo el frontend", sino en hotspots concretos de UI y en varias capas backend menos ejercitadas por HTTP directo
