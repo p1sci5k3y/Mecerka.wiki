@@ -1,6 +1,6 @@
 # Wiki De Mecerka
 
-Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor, reparto separado y despliegue dual `prod + demo` desde la misma aplicación.
+Mecerka es una plataforma de comercio local por circuitos urbanos con flujo multi-proveedor, reparto separado y despliegue dual `prod + demo` desde la misma aplicación.
 
 ## Enlaces actuales
 
@@ -12,12 +12,24 @@ Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor
 ## Credenciales demo verificables
 
 - `admin.demo@local.test / DemoPass123!`
-- `provider.demo@local.test / DemoPass123!`
-- `provider2.demo@local.test / DemoPass123!`
-- `runner.demo@local.test / DemoPass123!`
-- `runner2.demo@local.test / DemoPass123!`
 - `user.demo@local.test / DemoPass123!`
 - `user2.demo@local.test / DemoPass123!`
+- `provider.demo@local.test / DemoPass123!`
+- `provider2.demo@local.test / DemoPass123!`
+- `madrid.provider.demo@local.test / DemoPass123!`
+- `madrid.crafts.demo@local.test / DemoPass123!`
+- `valencia.provider.demo@local.test / DemoPass123!`
+- `valencia.crafts.demo@local.test / DemoPass123!`
+- `sevilla.provider.demo@local.test / DemoPass123!`
+- `sevilla.crafts.demo@local.test / DemoPass123!`
+- `bilbao.provider.demo@local.test / DemoPass123!`
+- `bilbao.crafts.demo@local.test / DemoPass123!`
+- `runner.demo@local.test / DemoPass123!`
+- `runner2.demo@local.test / DemoPass123!`
+- `madrid.runner.demo@local.test / DemoPass123!`
+- `valencia.runner.demo@local.test / DemoPass123!`
+- `sevilla.runner.demo@local.test / DemoPass123!`
+- `bilbao.runner.demo@local.test / DemoPass123!`
 
 ## Estado verificable a 28 de marzo de 2026
 
@@ -27,11 +39,11 @@ Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor
 | Backend coverage | `95.27%` lines, `95.41%` statements, `82.40%` branches, `92.88%` functions |
 | Frontend | `73` files, `356` tests, OK |
 | Frontend coverage | `92.20%` lines, `91.13%` statements, `84.41%` branches, `93.27%` functions |
-| Demo | login multirol operativo, runtime-config correcto, Stripe dummy activo y conectores de correo admin visibles |
+| Demo | login multirol operativo, runtime-config correcto, Stripe dummy activo, conectores de correo admin visibles y dataset multi-ciudad |
 
 ## Qué está ya cerrado en producto
 
-- checkout multi-proveedor en una única ciudad
+- checkout multi-proveedor dentro de una ciudad y demo reproducible en varias ciudades
 - pedido raíz con `ProviderOrder[]`
 - coste y pago del runner separados
 - seguimiento del pedido
