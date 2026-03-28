@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Mecerka no es una maqueta separada para demo y prod. La arquitectura actual usa la misma app y la misma API para ambos entornos, diferenciando solo configuración, datos y secretos.
+Mecerka no usa una app distinta para demo y prod. La arquitectura actual despliega la misma aplicación y la misma API en dos entornos aislados.
 
 ## Shape of the system
 
@@ -11,13 +11,13 @@ flowchart LR
     ORM --> DB["PostgreSQL"]
     API --> STRIPE["Stripe / Connect"]
     API --> GEO["Geocoding"]
-    API --> MAIL["SMTP / Mailpit"]
+    API --> MAIL["SMTP / SES / Mailpit"]
     API --> WS["Socket.IO Tracking"]
 ```
 
 ## Backend
 
-El backend es un monolito modular NestJS. Los módulos de negocio más importantes hoy son:
+El backend es un monolito modular NestJS. Los módulos de negocio principales hoy son:
 
 - `auth`
 - `users`
@@ -27,14 +27,16 @@ El backend es un monolito modular NestJS. Los módulos de negocio más important
 - `payments`
 - `delivery`
 - `refunds`
+- `support`
 - `demo`
 - `admin`
+- `email`
 
-La separación observable en código es:
+Separación observable:
 
 - controllers para transporte HTTP/WebSocket
-- DTOs y validación fuerte
-- servicios de aplicación para reglas de negocio
+- DTOs + validación
+- servicios para reglas de negocio
 - Prisma como persistencia única
 
 ## Pedido oficial
@@ -42,10 +44,11 @@ La separación observable en código es:
 El flujo oficial no es monoproveedor. El diseño actual gira alrededor de:
 
 - `CartGroup -> CartProvider -> CartItem`
-- `Order` raíz
+- `Order`
 - varios `ProviderOrder`
-- `DeliveryOrder` separado
+- `DeliveryOrder`
 - pagos separados por comercio y reparto
+- incidencias y refunds ligados a provider order o delivery order
 
 ```mermaid
 flowchart TD
@@ -56,6 +59,9 @@ flowchart TD
     O --> DO["DeliveryOrder?"]
     PO --> PAY["Provider Payment Sessions"]
     DO --> RPAY["Runner Payment Session"]
+    DO --> INC["DeliveryIncident[]"]
+    PO --> REF["RefundRequest[]"]
+    DO --> REF
 ```
 
 ## Frontend
@@ -65,17 +71,14 @@ El frontend usa App Router con rutas localizadas `app/[locale]` y se apoya en:
 - `contexts/auth-context.tsx`
 - `contexts/cart-context.tsx`
 - `lib/services/*`
-- `next-intl`
 - guards y navegación por rol
 
-Puntos ya visibles en la UI actual:
+Superficie visible actual:
 
-- centro de pedidos del cliente
-- centro de pagos del perfil del cliente
-- finanzas para provider
-- finanzas para runner
-- tracking del pedido con UUID real
-- modo demo de pago cuando Stripe está en dummy
+- cliente: pedidos, pagos, tracking y soporte
+- provider: catálogo, ventas, finanzas y soporte contextual
+- runner: operación, finanzas y soporte contextual
+- admin: users, gobernanza, incidents, refunds y SMTP
 
 ## Demo y producción
 
@@ -84,26 +87,31 @@ La estrategia actual es dual:
 - `mecerka.me`
 - `demo.mecerka.me`
 
-Ambos entornos se despliegan desde la misma imagen y el mismo código. La diferencia correcta entre ambos es:
+Las diferencias correctas entre ambos entornos son:
 
 - base de datos
 - secretos
-- `runtime-config`
-- modo demo y dataset demo
+- runtime-config
+- dataset demo
+- Stripe dummy en demo
 
-No debe existir una UI “fake” separada para demo.
+No existe una UI fake separada para la demo.
 
 ## Testing y calidad
 
-Estado actual verificable del repositorio:
+Estado verificable del repo a `28/03/2026`:
 
-- backend: `122` suites, `1221` tests
-- frontend: `59` files, `228` tests
-- backend coverage: `95.84%` lines
-- frontend coverage: `92.17%` lines
+- backend: `122` suites, `1238` tests
+- frontend: `73` files, `274` tests
+- backend coverage: `95.27%` lines
+- frontend coverage: `86.28%` lines
 
-La conclusión práctica es clara:
+## Email y configuración operativa
 
-- el backend sigue concentrando la complejidad de negocio y las suites más pesadas, pero ahora también vuelve a liderar en cobertura global
-- el frontend ya cubre de forma amplia los flujos reales del circuito
-- la deuda principal ya no es de cobertura general, sino de continuidad funcional visible, refunds/backoffice y más e2e de demo multi-rol
+El correo ya no depende solo de variables de entorno. Existe panel admin que permite ver y editar la configuración SMTP efectiva.
+
+Resolución real:
+
+1. `SystemSetting` persistido en base de datos
+2. variables de entorno
+3. fallback local a `mailpit`

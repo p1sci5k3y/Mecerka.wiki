@@ -14,7 +14,7 @@
 
 ## Main structure
 
-La app está organizada alrededor de `frontend/app/[locale]` y varias capas auxiliares:
+La app se organiza alrededor de `frontend/app/[locale]` y varias capas auxiliares:
 
 - `app/[locale]`: páginas y routing
 - `components`: UI reusable y vistas operativas
@@ -26,11 +26,11 @@ La app está organizada alrededor de `frontend/app/[locale]` y varias capas auxi
 
 ## Session and cart model
 
-El frontend actual no trabaja con un “JWT en memoria” como arquitectura principal. Lo observable hoy es:
+Lo observable hoy es:
 
 - login contra backend
 - hidratación de sesión por `/auth/me`
-- contexto de auth para render y navegación
+- cookie HttpOnly, no token persistido en localStorage
 - guest cart temporal
 - sincronización al carrito backend al autenticarse
 
@@ -41,28 +41,38 @@ El frontend actual no trabaja con un “JWT en memoria” como arquitectura prin
 - catálogo y detalle
 - carrito backend
 - checkout
-- `orders/page.tsx` como centro de pedidos
+- `orders/page.tsx`
+- `orders/[id]/page.tsx`
 - `orders/[id]/payments/page.tsx`
 - `orders/[id]/track/page.tsx`
 - `profile/payments/page.tsx`
+- `profile/support/page.tsx`
 
 ### Provider
 
 - inventario y alta/edición de productos
 - `provider/sales/page.tsx`
+- `provider/sales/[providerOrderId]/page.tsx`
 - `provider/finance/page.tsx`
+- `provider/support/page.tsx`
 
 ### Runner
 
-- `runner/page.tsx` para operación diaria
+- `runner/page.tsx`
+- `runner/orders/[id]/page.tsx`
 - `runner/finance/page.tsx`
+- `runner/support/page.tsx`
 - tracking y actualización de estado
 
 ### Admin
 
 - dashboard
-- gestión de usuarios
-- maestras y gobierno
+- users
+- role requests
+- masters
+- incidents
+- refunds
+- email settings
 
 ## Payment UX
 
@@ -70,30 +80,18 @@ La UX de pagos actual debe leerse así:
 
 - no existe todavía wallet persistente de tarjetas del cliente
 - el método de pago se resuelve por pedido
-- si `runtime-config` publica Stripe dummy, la pantalla de pagos activa el flujo demo
-- ese flujo demo confirma pagos de `ProviderOrder` y reparto sin inventar estados locales, reutilizando el circuito backend
+- si `runtime-config` publica Stripe dummy, la pantalla activa el flujo demo
+- ese flujo demo reutiliza backend, no inventa estados locales
 
 ## Current coverage snapshot
 
 Datos actuales del repo:
 
-- frontend tests: `59 files`, `228 tests`
-- coverage: `92.17%` lines, `90.66%` statements, `81.85%` branches, `91.94%` functions
+- frontend tests: `73 files`, `274 tests`
+- coverage: `86.28%` lines, `85.27%` statements, `74.50%` branches, `89.36%` functions
 
-Hotspots ya bien cubiertos:
+## Remaining visible gaps
 
-- `orders/[id]/payments/page.tsx`
-- `client-dashboard.tsx`
-- `profile/payments/page.tsx`
-- `provider/finance/page.tsx`
-- `runner/page.tsx`
-- `products/page.tsx`
-- `login/page.tsx`
-- `cart/page.tsx`
-
-Huecos todavía visibles:
-
-- `navbar.tsx`
-- `runner/page.tsx`
-- `register/page.tsx`
-- `runtime-config.ts`
+- inbox global de soporte para `PROVIDER` y `RUNNER`
+- wallet persistente de tarjetas del cliente
+- algunos hubs de detalle recientes siguen por debajo del nivel alto histórico de cobertura

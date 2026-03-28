@@ -1,30 +1,37 @@
 # Security Model
 
-Mecerka implements a defense-in-depth approach.
+Mecerka implementa una defensa en profundidad razonable para un MVP productivo.
 
 ## Authentication
 
-- Argon2 password hashing
-- JWT (stored in memory only)
-- TOTP-based MFA (RFC 6238)
+- Argon2 para contraseñas
+- JWT en cookie HttpOnly
+- MFA soportada y exigible en rutas sensibles
+- hidratación de sesión por `/auth/me`
 
 ## Authorization
 
-Role-Based Access Control:
+RBAC + ownership checks:
 
-- CLIENT
-- PROVIDER
-- ADMIN
+- `CLIENT`
+- `PROVIDER`
+- `RUNNER`
+- `ADMIN`
 
-Guards:
-- JwtAuthGuard
-- RolesGuard
+Guards clave:
 
-## Multi-Tenant Isolation
+- `JwtAuthGuard`
+- `MfaCompleteGuard`
+- `RolesGuard`
 
-Database-level filtering using Prisma `where` conditions.
-No post-processing filtering in memory.
+## Multi-tenant / ownership isolation
 
-## Transactional Integrity
+El acceso se restringe por filtros Prisma y validación de recurso, no solo por rol nominal.
 
-Orders use Prisma `$transaction` ensuring ACID guarantees.
+## Transactional integrity
+
+Pedidos, asignación de roles y varios flujos críticos usan `$transaction`.
+
+## Current caveat
+
+La nueva configuración SMTP administrable mejora la operabilidad, pero la persistencia de la password SMTP sigue siendo un candidato claro a cifrado en reposo.

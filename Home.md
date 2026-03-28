@@ -19,15 +19,15 @@ Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor
 - `user.demo@local.test / DemoPass123!`
 - `user2.demo@local.test / DemoPass123!`
 
-## Estado verificable a 27 de marzo de 2026
+## Estado verificable a 28 de marzo de 2026
 
 | Área | Estado |
 | --- | --- |
-| Backend | `122` suites, `1221` tests, OK |
-| Backend coverage | `95.84%` lines, `95.99%` statements, `84.70%` branches, `93.55%` functions |
-| Frontend | `59` files, `228` tests, OK |
-| Frontend coverage | `92.17%` lines, `90.66%` statements, `81.85%` branches, `91.94%` functions |
-| Demo | login operativo, `runtime-config` sirviendo `"/api"`, Stripe dummy activo |
+| Backend | `122` suites, `1238` tests, OK |
+| Backend coverage | `95.27%` lines, `95.41%` statements, `82.40%` branches, `92.88%` functions |
+| Frontend | `73` files, `274` tests, OK |
+| Frontend coverage | `86.28%` lines, `85.27%` statements, `74.50%` branches, `89.36%` functions |
+| Demo | login multirol operativo, runtime-config correcto, Stripe dummy activo, SMTP admin visible |
 
 ## Qué está ya cerrado en producto
 
@@ -35,18 +35,19 @@ Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor
 - pedido raíz con `ProviderOrder[]`
 - coste y pago del runner separados
 - seguimiento del pedido
-- dashboard y rutas protegidas por rol
-- centro de pedidos de cliente
-- centro de pagos del perfil de cliente
-- centros de finanzas para `PROVIDER` y `RUNNER`
-- modo demo de pago fake cuando el entorno publica Stripe dummy
+- centro de pedidos del cliente
+- centro de pagos del cliente
+- centro de soporte del cliente
+- finanzas de `PROVIDER` y `RUNNER`
+- hubs de soporte contextuales para `PROVIDER` y `RUNNER`
+- backoffice admin de incidencias, refunds, gobernanza y SMTP
 
 ## Qué sigue siendo parcial
 
 - wallet persistente de tarjetas del cliente
-- refunds visibles y gestionables de extremo a extremo en frontend
-- hotspots de frontend aún abiertos en `navbar`, `runner/page`, `runtime-config` y parte de `admin/*`
-- endurecimiento e2e browser sobre la demo pública
+- inbox global de soporte para `PROVIDER` y `RUNNER`
+- endurecimiento de secretos SMTP persistidos
+- actualización continua de métricas y docs tras bloques fuertes
 
 ## Topología actual
 
@@ -60,7 +61,7 @@ flowchart LR
     API --> DB["PostgreSQL + Prisma"]
     API --> STRIPE["Stripe / Stripe Connect"]
     API --> GEO["Geocoding"]
-    API --> MAIL["Mail / Mailpit"]
+    API --> MAIL["SMTP / SES / Mailpit"]
 ```
 
 ## Índice de la wiki
@@ -72,4 +73,5 @@ flowchart LR
 - Docker Deployment
 - Security Model
 - Admin Governance
+- Email system
 - Development Guidelines
