@@ -1,4 +1,4 @@
-# Email Communication
+# Sistema De Correo
 
 El sistema usa `Nodemailer` y resuelve la configuración SMTP efectiva en este orden:
 
@@ -6,7 +6,7 @@ El sistema usa `Nodemailer` y resuelve la configuración SMTP efectiva en este o
 2. variables de entorno (`MAIL_*`)
 3. fallback local a `mailpit:1025`
 
-## Casos de uso de correo
+## Casos de uso del correo
 
 - verificación de cuenta
 - recuperación de contraseña

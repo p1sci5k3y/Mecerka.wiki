@@ -1,6 +1,6 @@
-# Docker Deployment
+# Despliegue Docker
 
-## Current deployment model
+## Modelo actual de despliegue
 
 El despliegue actual es dual y automatizado:
 
@@ -10,7 +10,7 @@ El despliegue actual es dual y automatizado:
 - mismas imágenes
 - entornos diferenciados por secretos, variables y base de datos
 
-## Key files
+## Archivos clave
 
 - `.github/workflows/deploy.yml`
 - `docker-compose.prod.yml`
@@ -20,7 +20,7 @@ El despliegue actual es dual y automatizado:
 - `scripts/smoke-check-stack.sh`
 - `scripts/smoke-check-public-urls.sh`
 
-## Remote deploy behavior
+## Comportamiento del despliegue remoto
 
 El workflow de deploy:
 
@@ -35,12 +35,12 @@ El workflow de deploy:
 9. valida y recarga Nginx
 10. ejecuta smoke checks locales y públicos
 
-## Runtime config rule
+## Regla de runtime config
 
 - `demo.mecerka.me` debe usar `"/api"` sobre su propio host
 - no debe llamar a `mecerka.me/api`
 
-## SMTP model
+## Modelo SMTP
 
 El despliegue soporta dos modelos:
 

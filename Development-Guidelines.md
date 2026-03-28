@@ -1,16 +1,16 @@
-# Development Guidelines
+# Guías De Desarrollo
 
-## Code Standards
+## Estándares de código
 
-- Strict TypeScript
-- No implicit any
-- ESLint clean
-- No post-query filtering
-- All sensitive routes protected
+- TypeScript estricto
+- sin `implicit any`
+- ESLint en verde
+- sin filtrado post-consulta
+- todas las rutas sensibles protegidas
 
-## Security Principles
+## Principios de seguridad
 
-- Least privilege
-- No client-side trust
-- DB-level isolation
-- ACID consistency
+- mínimo privilegio
+- no confiar en el cliente
+- aislamiento a nivel de base de datos
+- consistencia ACID

@@ -1,4 +1,4 @@
-# Frontend Architecture
+# Arquitectura Frontend
 
 ## Stack
 
@@ -12,7 +12,7 @@
 - Vitest + Testing Library
 - Playwright
 
-## Main structure
+## Estructura principal
 
 La app se organiza alrededor de `frontend/app/[locale]` y varias capas auxiliares:
 
@@ -24,7 +24,7 @@ La app se organiza alrededor de `frontend/app/[locale]` y varias capas auxiliare
 - `__tests__`: tests unitarios y de experiencia
 - `e2e`: browser automation
 
-## Session and cart model
+## Modelo de sesión y cart
 
 Lo observable hoy es:
 
@@ -34,9 +34,9 @@ Lo observable hoy es:
 - guest cart temporal
 - sincronización al carrito backend al autenticarse
 
-## Role-aware surfaces
+## Superficies por rol
 
-### Client
+### Cliente
 
 - catálogo y detalle
 - carrito backend
@@ -74,7 +74,7 @@ Lo observable hoy es:
 - refunds
 - email settings
 
-## Payment UX
+## UX de pagos
 
 La UX de pagos actual debe leerse así:
 
@@ -83,14 +83,14 @@ La UX de pagos actual debe leerse así:
 - si `runtime-config` publica Stripe dummy, la pantalla activa el flujo demo
 - ese flujo demo reutiliza backend, no inventa estados locales
 
-## Current coverage snapshot
+## Snapshot actual de coverage
 
 Datos actuales del repo:
 
 - frontend tests: `73 files`, `274 tests`
 - coverage: `86.28%` lines, `85.27%` statements, `74.50%` branches, `89.36%` functions
 
-## Remaining visible gaps
+## Huecos visibles que siguen abiertos
 
 - inbox global de soporte para `PROVIDER` y `RUNNER`
 - wallet persistente de tarjetas del cliente

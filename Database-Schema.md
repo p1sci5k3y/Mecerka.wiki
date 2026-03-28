@@ -1,10 +1,10 @@
-# Database Schema Overview
+# Esquema General De Base De Datos
 
 El modelo actual ya no es `User -> Order -> OrderItem`. El dominio gira alrededor de compra multi-proveedor, logística separada, soporte y gobierno operativo.
 
-## Core entities
+## Entidades principales
 
-### Identity and governance
+### Identidad y gobernanza
 
 - `User`
 - `RunnerProfile`
@@ -12,46 +12,46 @@ El modelo actual ya no es `User -> Order -> OrderItem`. El dominio gira alrededo
 - `SystemSetting`
 - tablas de riesgo y auditoría
 
-### Catalog
+### Catálogo
 
 - `City`
 - `Category`
 - `Product`
 - `ProviderClientProductDiscount`
 
-### Cart
+### Carrito
 
 - `CartGroup`
 - `CartProvider`
 - `CartItem`
 
-### Orders
+### Pedidos
 
 - `Order`
 - `ProviderOrder`
 - `OrderItem`
 - `StockReservation`
 
-### Payments
+### Pagos
 
 - `ProviderPaymentSession`
 - `RunnerPaymentSession`
 - `PaymentWebhookEvent`
 - `PaymentAccount`
 
-### Delivery
+### Reparto
 
 - `DeliveryOrder`
 - `DeliveryJob`
 - `RunnerLocation`
 - `DeliveryIncident`
 
-### Refunds and support
+### Refunds y support
 
 - `RefundRequest`
 - entidades de donations/support
 
-## Relationship shape
+## Forma de las relaciones
 
 ```mermaid
 erDiagram
@@ -74,7 +74,7 @@ erDiagram
     DeliveryOrder ||--o{ RefundRequest : may_trigger
 ```
 
-## Architectural implications
+## Implicaciones arquitectónicas
 
 - el pedido oficial es un agregado raíz con subpedidos por proveedor
 - la logística vive en `DeliveryOrder`, no embebida en `ProviderOrder`

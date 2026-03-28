@@ -1,8 +1,8 @@
-# Admin Governance
+# Gobernanza Administrativa
 
 El rol `ADMIN` ya no es solo un panel mínimo de métricas. Ahora actúa como backoffice operativo.
 
-## Capabilities
+## Capacidades
 
 - gestionar usuarios
 - conceder y revocar roles
@@ -15,7 +15,7 @@ El rol `ADMIN` ya no es solo un panel mínimo de métricas. Ahora actúa como ba
 - editar configuración SMTP efectiva
 - consultar métricas del sistema
 
-## Protection model
+## Modelo de protección
 
 Todas las rutas admin siguen protegidas por:
 
@@ -24,6 +24,6 @@ Todas las rutas admin siguen protegidas por:
 @Roles(Role.ADMIN)
 ```
 
-## Current limitation
+## Limitación actual
 
 El backoffice admin ya es útil, pero todavía puede crecer en auditoría operativa más amplia y en timeline de acciones fuera del dominio puro de roles.

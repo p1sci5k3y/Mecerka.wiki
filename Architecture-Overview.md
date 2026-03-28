@@ -1,8 +1,8 @@
-# Architecture Overview
+# Arquitectura General
 
-Mecerka no usa una app distinta para demo y prod. La arquitectura actual despliega la misma aplicación y la misma API en dos entornos aislados.
+Mecerka no usa una aplicación distinta para demo y producción. La arquitectura actual despliega la misma aplicación y la misma API en dos entornos aislados.
 
-## Shape of the system
+## Arquitectura del sistema
 
 ```mermaid
 flowchart LR
@@ -39,7 +39,7 @@ Separación observable:
 - servicios para reglas de negocio
 - Prisma como persistencia única
 
-## Pedido oficial
+## Modelo oficial de pedido
 
 El flujo oficial no es monoproveedor. El diseño actual gira alrededor de:
 
@@ -95,7 +95,7 @@ Las diferencias correctas entre ambos entornos son:
 - dataset demo
 - Stripe dummy en demo
 
-No existe una UI fake separada para la demo.
+No existe una interfaz fake separada para la demo.
 
 ## Testing y calidad
 
@@ -106,9 +106,9 @@ Estado verificable del repo a `28/03/2026`:
 - backend coverage: `95.27%` lines
 - frontend coverage: `86.28%` lines
 
-## Email y configuración operativa
+## Correo y configuración operativa
 
-El correo ya no depende solo de variables de entorno. Existe panel admin que permite ver y editar la configuración SMTP efectiva.
+El correo ya no depende solo de variables de entorno. Existe un panel admin que permite ver y editar la configuración SMTP efectiva.
 
 Resolución real:
 

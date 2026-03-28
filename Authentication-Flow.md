@@ -1,16 +1,16 @@
-# Authentication Flow
+# Flujo De Autenticación
 
-1. User registers
-2. Password hashed with Argon2
-3. Email verification required
-4. Optional MFA bootstrap by email
-5. Login:
-   - verify password
-   - if MFA enabled, require MFA completion
-6. JWT issued in HttpOnly cookie
-7. Frontend hydrates session with `/auth/me`
+1. La persona usuaria se registra.
+2. La contraseña se hashea con Argon2.
+3. Se exige verificación por correo.
+4. El alta de MFA por correo es opcional.
+5. En el login:
+   - se verifica la contraseña
+   - si MFA está activa, se exige completar MFA
+6. El backend emite JWT en cookie HttpOnly.
+7. El frontend hidrata la sesión con `/auth/me`.
 
-Endpoints:
+Endpoints principales:
 
 - `POST /auth/register`
 - `POST /auth/login`

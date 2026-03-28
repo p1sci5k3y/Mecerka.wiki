@@ -1,10 +1,10 @@
-# Multi-Tenancy Strategy
+# Estrategia De Multi-Tenancy
 
-Mecerka ensures data isolation at database level.
+Mecerka garantiza aislamiento de datos a nivel de base de datos.
 
-Example:
+Ejemplo:
 
-Provider can only see orders containing their products:
+Un provider solo puede ver pedidos que contienen sus productos:
 
 where: {
   items: {
@@ -16,4 +16,4 @@ where: {
   }
 }
 
-This guarantees no cross-provider data leakage.
+Esto evita fugas de datos entre proveedores.

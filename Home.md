@@ -1,4 +1,4 @@
-# Mecerka Wiki
+# Wiki De Mecerka
 
 Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor, reparto separado y despliegue dual `prod + demo` desde la misma aplicación.
 
@@ -53,10 +53,10 @@ Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor
 
 ```mermaid
 flowchart LR
-    C["Client"] --> F["Next.js Frontend"]
+    C["Cliente"] --> F["Next.js Frontend"]
     P["Provider"] --> F
     R["Runner"] --> F
-    A["Admin"] --> F
+    A["Administrador"] --> F
     F --> API["NestJS API"]
     API --> DB["PostgreSQL + Prisma"]
     API --> STRIPE["Stripe / Stripe Connect"]
@@ -73,5 +73,5 @@ flowchart LR
 - Docker Deployment
 - Security Model
 - Admin Governance
-- Email system
+- Email System
 - Development Guidelines
