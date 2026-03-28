@@ -47,6 +47,7 @@ Lo observable hoy es:
 - `orders/[id]/track/page.tsx`
 - `profile/payments/page.tsx`
 - `profile/support/page.tsx`
+- tracking con mapa, timeline, salud operativa y siguiente paso
 
 ### Provider
 
@@ -55,6 +56,7 @@ Lo observable hoy es:
 - `provider/sales/[providerOrderId]/page.tsx`
 - `provider/finance/page.tsx`
 - `provider/support/page.tsx`
+- lectura visible del siguiente paso financiero
 
 ### Runner
 
@@ -62,7 +64,7 @@ Lo observable hoy es:
 - `runner/orders/[id]/page.tsx`
 - `runner/finance/page.tsx`
 - `runner/support/page.tsx`
-- tracking y actualización de estado
+- tracking, ruta embebida, actualización de estado y siguiente acción operativa
 
 ### Admin
 
@@ -73,6 +75,7 @@ Lo observable hoy es:
 - incidents
 - refunds
 - email settings
+- siguiente acción en colas y detalle de soporte
 
 ## UX de pagos
 
@@ -82,6 +85,7 @@ La UX de pagos actual debe leerse así:
 - el método de pago se resuelve por pedido
 - si `runtime-config` publica Stripe dummy, la pantalla activa el flujo demo
 - ese flujo demo reutiliza backend, no inventa estados locales
+- `PROVIDER` y `RUNNER` muestran además el siguiente paso financiero priorizado según Connect, soporte y cobros pendientes
 
 ## Snapshot actual de coverage
 

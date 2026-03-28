@@ -88,6 +88,13 @@ Superficie visible actual:
 - runner: operación, finanzas y soporte contextual
 - admin: users, gobernanza, incidents, refunds y SMTP
 
+Capas visibles recientes:
+
+- tracking cliente con mapa, `ETA` orientativa, timeline, salud operativa y siguiente paso;
+- ficha del runner con ruta embebida y siguiente acción operativa;
+- finanzas de provider y runner con lectura priorizada del siguiente paso;
+- colas y detalle admin con “siguiente acción de backoffice”.
+
 ## Demo y producción
 
 La estrategia actual es dual:
@@ -125,3 +132,5 @@ Resolución real:
 3. fallback local a `mailpit`
 
 El panel admin soporta conectores `SMTP` y `AWS SES`, y los secretos persistidos quedan cifrados con clave maestra `SYSTEM_SETTINGS_MASTER_KEY`.
+
+La edición del conector no queda abierta por defecto: primero se muestra el resumen del conector activo y el formulario solo aparece al iniciar una nueva conexión o una reconfiguración explícita.
