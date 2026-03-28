@@ -15,6 +15,14 @@ flowchart LR
     API --> WS["Socket.IO Tracking"]
 ```
 
+## Diagramas vigentes
+
+- [Diagrama entidad-relación completo](https://github.com/p1sci5k3y/Mecerka/blob/main/docs/diagrams/er-overview.md)
+- [DFD nivel 0](https://github.com/p1sci5k3y/Mecerka/blob/main/docs/diagrams/dfd-nivel-0.md)
+- [DFD nivel 1](https://github.com/p1sci5k3y/Mecerka/blob/main/docs/diagrams/dfd-nivel-1.md)
+- [DFD nivel 2 del checkout](https://github.com/p1sci5k3y/Mecerka/blob/main/docs/diagrams/dfd-checkout-detalle.md)
+- [Secuencia del flujo de pedido](https://github.com/p1sci5k3y/Mecerka/blob/main/docs/diagrams/order-flow-sequence.md)
+
 ## Backend
 
 El backend es un monolito modular NestJS. Los módulos de negocio principales hoy son:
@@ -101,10 +109,10 @@ No existe una interfaz fake separada para la demo.
 
 Estado verificable del repo a `28/03/2026`:
 
-- backend: `122` suites, `1238` tests
-- frontend: `73` files, `274` tests
+- backend: `124` suites, `1274` tests
+- frontend: `73` files, `356` tests
 - backend coverage: `95.27%` lines
-- frontend coverage: `86.28%` lines
+- frontend coverage: `92.20%` lines
 
 ## Correo y configuración operativa
 
@@ -115,3 +123,5 @@ Resolución real:
 1. `SystemSetting` persistido en base de datos
 2. variables de entorno
 3. fallback local a `mailpit`
+
+El panel admin soporta conectores `SMTP` y `AWS SES`, y los secretos persistidos quedan cifrados con clave maestra `SYSTEM_SETTINGS_MASTER_KEY`.

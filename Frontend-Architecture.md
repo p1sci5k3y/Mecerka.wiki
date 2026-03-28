@@ -87,8 +87,8 @@ La UX de pagos actual debe leerse así:
 
 Datos actuales del repo:
 
-- frontend tests: `73 files`, `274 tests`
-- coverage: `86.28%` lines, `85.27%` statements, `74.50%` branches, `89.36%` functions
+- frontend tests: `73 files`, `356 tests`
+- coverage: `92.20%` lines, `91.13%` statements, `84.41%` branches, `93.27%` functions
 
 ## Huecos visibles que siguen abiertos
 

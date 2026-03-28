@@ -23,11 +23,11 @@ Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor
 
 | Área | Estado |
 | --- | --- |
-| Backend | `122` suites, `1238` tests, OK |
+| Backend | `124` suites, `1274` tests, OK |
 | Backend coverage | `95.27%` lines, `95.41%` statements, `82.40%` branches, `92.88%` functions |
-| Frontend | `73` files, `274` tests, OK |
-| Frontend coverage | `86.28%` lines, `85.27%` statements, `74.50%` branches, `89.36%` functions |
-| Demo | login multirol operativo, runtime-config correcto, Stripe dummy activo, SMTP admin visible |
+| Frontend | `73` files, `356` tests, OK |
+| Frontend coverage | `92.20%` lines, `91.13%` statements, `84.41%` branches, `93.27%` functions |
+| Demo | login multirol operativo, runtime-config correcto, Stripe dummy activo y conectores de correo admin visibles |
 
 ## Qué está ya cerrado en producto
 
@@ -46,8 +46,15 @@ Mecerka es una plataforma de comercio local por ciudad con flujo multi-proveedor
 
 - wallet persistente de tarjetas del cliente
 - inbox global de soporte para `PROVIDER` y `RUNNER`
-- endurecimiento de secretos SMTP persistidos
 - actualización continua de métricas y docs tras bloques fuertes
+
+## Diagramas de referencia
+
+- [Contexto del sistema](Architecture-Overview.md)
+- [Entidad-relación completa](https://github.com/p1sci5k3y/Mecerka/blob/main/docs/diagrams/er-overview.md)
+- [DFD nivel 0](https://github.com/p1sci5k3y/Mecerka/blob/main/docs/diagrams/dfd-nivel-0.md)
+- [DFD nivel 1](https://github.com/p1sci5k3y/Mecerka/blob/main/docs/diagrams/dfd-nivel-1.md)
+- [DFD checkout detallado](https://github.com/p1sci5k3y/Mecerka/blob/main/docs/diagrams/dfd-checkout-detalle.md)
 
 ## Topología actual
 
